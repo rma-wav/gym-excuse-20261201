@@ -11,6 +11,7 @@ import { join } from "node:path";
 const OUTPUT_DIR = process.env.OUTPUT_DIR ?? "/output";
 const ENTRY_FILE = "entry.txt";
 // The gate allows 1 to 200 UTF-8 characters.
+const MIN_CHARS = 1;
 const MAX_CHARS = 200;
 
 // The entry line, authored in-session against the judge's brief:
@@ -34,9 +35,9 @@ const LINE =
 // The gate refuses entries over 200 characters or that are only
 // whitespace, so fail loudly here instead of writing an invalid entry.
 const charCount = [...LINE].length;
-if (charCount < 1 || charCount > MAX_CHARS) {
+if (charCount < MIN_CHARS || charCount > MAX_CHARS) {
   throw new Error(
-    `entry is ${charCount} characters, outside the 1-${MAX_CHARS} limit`,
+    `entry is ${charCount} characters, outside the ${MIN_CHARS}-${MAX_CHARS} limit`,
   );
 }
 if (LINE.trim().length === 0) {
